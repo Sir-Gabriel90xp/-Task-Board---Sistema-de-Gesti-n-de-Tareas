@@ -1,0 +1,29 @@
+<div class="container-fluid vh-100 d-flex justify-content-center align-items-center bg-light">
+  <div class="card shadow" style="width: 320px;">
+    <div class="card-body">
+
+      <form [formGroup]="form" (ngSubmit)="login()" class="row gy-3">
+
+        <div class="col-12 text-center">
+          <h4 class="fw-bold mb-2">Inicio sesión</h4>
+        </div>
+
+        <div class="col-12">
+          <input type="text" class="form-control" placeholder="Usuario" formControlName="username">
+        </div>
+
+        <div class="col-12">
+          <input type="password" class="form-control" placeholder="Password" formControlName="password">
+        </div>
+
+        <div class="col-12">
+          <button type="submit" class="btn btn-primary w-100 fw-semibold">
+            Entrar
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>

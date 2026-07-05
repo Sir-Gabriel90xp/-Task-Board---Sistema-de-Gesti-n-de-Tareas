@@ -1,0 +1,165 @@
+<div class="container py-3">
+  <div class="row g-3">
+    <!-- FORM -->
+    <div class="col-12 col-lg-4">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-light border-0">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div class="min-w-0">
+              <h5 class="mb-0 text-truncate">{{ isEditing ? 'Editar tarea' : 'Registrar tarea' }}</h5>
+              <div class="small text-body-secondary text-truncate">
+                {{ isEditing ? 'Usa el mismo formulario para actualizar' : 'Crea una nueva tarea para la demo' }}
+              </div>
+            </div>
+
+            <button *ngIf="isEditing" type="button" class="btn btn-outline-secondary btn-sm" (click)="cancelEdit()">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="submit()" autocomplete="off" class="vstack gap-3">
+            <div>
+              <label class="form-label">Título</label>
+              <input class="form-control" formControlName="title" placeholder="Ej: Preparar clase" />
+              <div class="invalid-feedback d-block" *ngIf="form.controls.title.touched && form.controls.title.invalid">
+                El título es requerido (mín. 3 caracteres).
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="4" formControlName="description"
+                placeholder="Describe la tarea..."></textarea>
+              <div class="invalid-feedback d-block"
+                *ngIf="form.controls.description.touched && form.controls.description.invalid">
+                La descripción es requerida (mín. 5 caracteres).
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-12 col-md-6">
+                <label class="form-label">Fecha</label>
+                <input class="form-control" type="date" formControlName="date" />
+                <div class="invalid-feedback d-block" *ngIf="form.controls.date.touched && form.controls.date.invalid">
+                  La fecha es requerida.
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Hora</label>
+                <input class="form-control" type="time" formControlName="time" />
+                <div class="invalid-feedback d-block" *ngIf="form.controls.time.touched && form.controls.time.invalid">
+                  La hora es requerida.
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2 pt-1">
+              <button type="submit" class="btn btn-primary">
+                {{ isEditing ? 'Actualizar' : 'Guardar' }}
+              </button>
+
+              <button type="button" class="btn btn-outline-primary" (click)="form.reset(); editingId=null"
+                *ngIf="!isEditing">
+                Limpiar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-light border-0">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+              <h5 class="mb-0">Listado de tareas</h5>
+              <div class="small text-body-secondary">
+                Total: <b>{{ tasks.length }}</b>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-outline-danger btn-sm" (click)="clearStorage()"
+              [disabled]="tasks.length===0">
+              Limpiar almacenamiento
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 34%;">Tarea</th>
+                  <th style="width: 18%;">Fecha</th>
+                  <th style="width: 14%;">Hora</th>
+                  <th style="width: 14%;">Estado</th>
+                  <th class="text-end" style="width: 20%;">Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr *ngIf="tasks.length===0">
+                  <td colspan="5" class="text-center text-body-secondary py-4">
+                    No hay tareas todavía. Crea una a la izquierda.
+                  </td>
+                </tr>
+
+                <tr *ngFor="let t of tasks">
+                  <td>
+                    <div class="fw-semibold text-truncate" [title]="t.title">{{ t.title }}</div>
+                    <div class="small text-body-secondary clamp-2" [title]="t.description">
+                      {{ t.description }}
+                    </div>
+                  </td>
+
+                  <td class="text-nowrap">{{ t.date }}</td>
+                  <td class="text-nowrap">{{ t.time }}</td>
+
+                  <td>
+                    <span [class]="statusBadgeClass(t.status)">
+                      {{ statusLabel(t.status) }}
+                    </span>
+                  </td>
+
+                  <td class="text-end">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="acciones">
+                      <button type="button" class="btn btn-outline-primary" (click)="edit(t)">
+                        Editar
+                      </button>
+
+                      <button type="button" class="btn btn-outline-success" (click)="markDone(t)"
+                        [disabled]="t.status==='done'">
+                        Realizada
+                      </button>
+
+                      <button type="button" class="btn btn-outline-secondary" (click)="markDismissed(t)"
+                        [disabled]="t.status==='dismissed'">
+                        Desestimar
+                      </button>
+
+                      <button type="button" class="btn btn-outline-warning" (click)="restoreToPending(t)"
+                        [disabled]="t.status==='pending'">
+                        Pendiente
+                      </button>
+
+                      <button type="button" class="btn btn-outline-danger" (click)="remove(t)">
+                        Eliminar
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
