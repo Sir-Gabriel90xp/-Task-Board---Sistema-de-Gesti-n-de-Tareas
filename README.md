@@ -1,59 +1,215 @@
-# Task
+# 📋 Task Board
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.0.
+<div align="center">
 
-## Development server
+### Sistema de Gestión de Tareas desarrollado con Angular
 
-To start a local development server, run:
+Una aplicación web moderna para la administración de tareas mediante operaciones **CRUD (Create, Read, Update y Delete)**.
+
+![Angular](https://img.shields.io/badge/Angular-21-DD0031?style=for-the-badge\&logo=angular)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge\&logo=typescript)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge\&logo=html5)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge\&logo=css3)
+![License](https://img.shields.io/badge/License-Educational-success?style=for-the-badge)
+
+</div>
+
+---
+
+## 📖 Descripción
+
+**Task Board** es una aplicación desarrollada con **Angular** que permite gestionar tareas de manera eficiente mediante un sistema CRUD completo. Su objetivo es ofrecer una experiencia sencilla e intuitiva para organizar actividades diarias, utilizando **Local Storage** para almacenar la información sin necesidad de una base de datos o un servidor.
+
+Este proyecto fue desarrollado como práctica para reforzar conocimientos de desarrollo frontend moderno, arquitectura basada en componentes y buenas prácticas en Angular.
+
+---
+
+## ✨ Características
+
+* ✅ Crear tareas.
+* 📋 Visualizar todas las tareas.
+* ✏️ Editar tareas existentes.
+* 🗑️ Eliminar tareas.
+* 💾 Guardado automático en Local Storage.
+* ⚡ Interfaz rápida e intuitiva.
+* 📱 Diseño adaptable (Responsive).
+* 🎨 Arquitectura modular basada en componentes.
+* 🔄 Actualización dinámica de la información.
+
+---
+
+## 🚀 Tecnologías Utilizadas
+
+| Tecnología     | Uso                        |
+| -------------- | -------------------------- |
+| Angular        | Framework principal        |
+| TypeScript     | Lógica de la aplicación    |
+| HTML5          | Estructura                 |
+| CSS3           | Diseño y estilos           |
+| Angular Router | Navegación                 |
+| Reactive Forms | Formularios y validaciones |
+| Local Storage  | Persistencia de datos      |
+
+---
+
+## 📂 Arquitectura del Proyecto
+
+```text
+src/
+│
+├── app/
+│   ├── components/
+│   ├── pages/
+│   ├── services/
+│   ├── guards/
+│   ├── models/
+│   ├── shared/
+│   └── app.routes.ts
+│
+├── assets/
+├── environments/
+└── styles.css
+```
+
+---
+
+## ⚙️ Instalación
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/Sir-Gabriel90xp/-Task-Board---Sistema-de-Gesti-n-de-Tareas.git
+```
+
+### Entrar al proyecto
+
+```bash
+cd "-Task-Board---Sistema-de-Gesti-n-de-Tareas"
+```
+
+### Instalar dependencias
+
+```bash
+npm install
+```
+
+### Ejecutar el servidor
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abrir el navegador en:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+## 🖥️ Funcionalidades
+
+* Crear nuevas tareas.
+* Consultar tareas registradas.
+* Modificar información existente.
+* Eliminar tareas.
+* Validaciones de formularios.
+* Persistencia automática mediante Local Storage.
+* Navegación entre páginas utilizando Angular Router.
+
+---
+
+## 🎯 Objetivos del Proyecto
+
+* Aplicar la arquitectura basada en componentes de Angular.
+* Implementar operaciones CRUD.
+* Utilizar Reactive Forms para la gestión de formularios.
+* Gestionar la navegación mediante Angular Router.
+* Aplicar buenas prácticas de desarrollo frontend.
+* Persistir información utilizando Local Storage.
+
+---
+
+## 📷 Capturas de Pantalla
+
+> Agrega aquí imágenes del proyecto para mostrar la interfaz.
+
+```markdown
+docs/
+├── login.png
+├── dashboard.png
+├── create-task.png
+├── edit-task.png
+└── tasks.png
 ```
 
-## Building
+Ejemplo:
 
-To build the project run:
+```markdown
+![Inicio](docs/login.png)
 
-```bash
-ng build
+![Panel Principal](docs/dashboard.png)
+
+![Crear tarea](docs/create-task.png)
+
+![Editar tarea](docs/edit-task.png)
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 📈 Mejoras Futuras
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+* 🔐 Autenticación de usuarios.
+* ☁️ Integración con Firebase o Supabase.
+* 🌙 Modo oscuro.
+* 🔍 Buscador avanzado.
+* 🏷️ Etiquetas y categorías.
+* 📅 Fechas límite.
+* 🔔 Notificaciones.
+* ⭐ Prioridades.
+* 👥 Gestión de múltiples usuarios.
+* 📊 Estadísticas de productividad.
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## 📚 Aprendizajes
 
-For end-to-end (e2e) testing, run:
+Durante el desarrollo de este proyecto se aplicaron conocimientos sobre:
 
-```bash
-ng e2e
-```
+* Angular.
+* TypeScript.
+* Componentes reutilizables.
+* Servicios.
+* Inyección de dependencias.
+* Angular Router.
+* Reactive Forms.
+* CRUD.
+* Persistencia de datos.
+* Organización de proyectos frontend.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## 👨‍💻 Autor
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Gabriel Mejía**
+
+Estudiante de Ingeniería en Software apasionado por el desarrollo web, la programación y la creación de soluciones tecnológicas.
+
+* GitHub: **https://github.com/Sir-Gabriel90xp**
+
+---
+
+## ⭐ Apoya este proyecto
+
+Si este proyecto te resultó útil o interesante:
+
+* ⭐ Dale una estrella al repositorio.
+* 🍴 Haz un Fork.
+* 🤝 Comparte sugerencias o mejoras.
+
+---
+
+## 📄 Licencia
+
+Este proyecto se distribuye con fines educativos y de aprendizaje. Puedes utilizarlo como referencia para desarrollar tus propios proyectos en Angular.
+
